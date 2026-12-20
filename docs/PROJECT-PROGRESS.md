@@ -22,8 +22,19 @@ Last Updated: 2026-12-20
 
 ---
 
+## Phase 2 — Backend Foundation
+- [x] Created [`RepairRelayApplication.java`](../backend/src/main/java/com/repairrelay/RepairRelayApplication.java) (`@SpringBootApplication` root entry point)
+- [x] Added Phase 2 persistence dependencies to [`backend/pom.xml`](../backend/pom.xml) (`spring-boot-starter-data-jpa`, `spring-boot-starter-flyway`, `flyway-database-postgresql`, `postgresql`)
+- [x] Updated [`backend/.env.example`](../backend/.env.example) with `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`
+- [x] Created [`application.yml`](../backend/src/main/resources/application.yml) (`open-in-view: false`, `ddl-auto: validate`, Flyway enabled) and [`application-dev.yml`](../backend/src/main/resources/application-dev.yml)
+- [x] Created `repairrelay_user` role and `repairrelay` database in PostgreSQL 18.3
+- [x] Created initial Flyway migration [`V1__init.sql`](../backend/src/main/resources/db/migration/V1__init.sql) and verified `flyway_schema_history` (`version = '1'`, `success = t`)
+- [x] Created [`HealthController.java`](../backend/src/main/java/com/repairrelay/common/HealthController.java) (`GET /api/v1/health`)
+- [x] Verified live execution: `mvn compile` (`BUILD SUCCESS`), `mvn spring-boot:run` (`Started RepairRelayApplication`), `GET /api/v1/health` (`200 OK`, `status: UP`, `database: UP`), and negative test `POST /api/v1/health` (`405 Method Not Allowed`)
+
+---
+
 ## Upcoming Phases
-- [ ] Phase 2 — Backend foundation (`RepairRelayApplication`, `application.yml`, PostgreSQL `repairrelay` DB, Flyway, `/api/v1/health`)
 - [ ] Phase 3 — Database and user module
 - [ ] Phase 4 — Spring Security foundations
 - [ ] Phase 5 — JWT authentication & CSRF

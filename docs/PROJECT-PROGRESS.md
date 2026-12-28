@@ -34,8 +34,20 @@ Last Updated: 2026-12-20
 
 ---
 
+## Phase 3 — Database and User Module
+- [x] Added `spring-boot-starter-validation` and `spring-security-crypto` to [`backend/pom.xml`](../backend/pom.xml)
+- [x] Created Flyway migration [`V2__create_users_table.sql`](../backend/src/main/resources/db/migration/V2__create_users_table.sql) (`users` table, `uq_users_email`, `chk_users_role`, `chk_users_status`, `idx_users_role_status`)
+- [x] Created [`Role.java`](../backend/src/main/java/com/repairrelay/user/entity/Role.java), [`AccountStatus.java`](../backend/src/main/java/com/repairrelay/user/entity/AccountStatus.java), and [`User.java`](../backend/src/main/java/com/repairrelay/user/entity/User.java) (`@Entity` with `@PrePersist` / `@PreUpdate`)
+- [x] Created [`UserRepository.java`](../backend/src/main/java/com/repairrelay/user/repository/UserRepository.java) (`existsByEmail`, `findByEmail`)
+- [x] Created DTOs [`RegisterRequest.java`](../backend/src/main/java/com/repairrelay/user/dto/RegisterRequest.java) (`@NotBlank`, `@Email`, `@Size`) and [`UserResponse.java`](../backend/src/main/java/com/repairrelay/user/dto/UserResponse.java) (excluding `passwordHash`)
+- [x] Created [`PasswordConfig.java`](../backend/src/main/java/com/repairrelay/config/PasswordConfig.java) (`BCryptPasswordEncoder` bean)
+- [x] Created centralized error handling: [`DuplicateEmailException.java`](../backend/src/main/java/com/repairrelay/exception/DuplicateEmailException.java), [`ApiErrorResponse.java`](../backend/src/main/java/com/repairrelay/exception/ApiErrorResponse.java), and [`GlobalExceptionHandler.java`](../backend/src/main/java/com/repairrelay/exception/GlobalExceptionHandler.java)
+- [x] Created [`UserService.java`](../backend/src/main/java/com/repairrelay/user/service/UserService.java) and [`RegistrationController.java`](../backend/src/main/java/com/repairrelay/user/controller/RegistrationController.java) (`POST /api/v1/auth/register`)
+- [x] Verified live against PostgreSQL 18: valid registration (`201 Created`), duplicate email (`409 Conflict`), invalid input (`400 Bad Request` with `fieldErrors`), and BCrypt hash persisted in `users`
+
+---
+
 ## Upcoming Phases
-- [ ] Phase 3 — Database and user module
 - [ ] Phase 4 — Spring Security foundations
 - [ ] Phase 5 — JWT authentication & CSRF
 - [ ] Phase 6 — Authorization (RBAC & ownership)
